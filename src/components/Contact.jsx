@@ -75,7 +75,7 @@ export default function Contact() {
                 <span className="method-icon">☎</span>
                 <div>
                   <span className="method-label">{c.phone}</span>
-                  <span className="method-value">+39 345 668 3621</span>
+                  <span className="method-value">+39 352 252 8390</span>
                 </div>
               </div>
             </div>
