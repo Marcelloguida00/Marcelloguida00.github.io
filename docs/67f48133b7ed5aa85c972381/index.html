@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Lista dei Cattivi</title>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: una colonna da telefono; un pannello per passo; i ruoli sono biglietti di carta tratteggiati */
+  --pine:#12332b; --pine-2:#1b463b; --line:#2f6455; --paper:#f3ead7; --ink:#12231e;
+  --berry:#e0584f; --gold:#e9b949; --mute:#a9c2b6;
+  --display:"Fraunces",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--pine);color:var(--paper);font:16px/1.5 var(--body);padding:20px 16px 48px}
+main{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px 16px;font-weight:600;background:var(--gold);color:var(--ink)}
+button.ghost{background:transparent;color:var(--paper);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input,select{background:var(--pine);color:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%}
+.panel{background:var(--pine-2);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.mute{color:var(--mute);font-size:14px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header h1{font-size:34px;font-weight:800}
+header h1 span{color:var(--berry)}
+header p{color:var(--mute)}
+</style>
+<header>
+  <h1>La Lista dei <span>Cattivi</span></h1>
+  <p>Ufficio Dati di Babbo Natale. Il telefono ti dà il ruolo in segreto; le notti si giocano con carta e penna.</p>
+</header>
+
+<!-- HOME -->
+<section id="home" class="panel">
+  <h2>Entra in una partita</h2>
+  <label for="codeIn" class="mute">Codice di 5 cifre che ti dà chi ha creato la partita</label>
+  <div class="row">
+    <input id="codeIn" class="mono" inputmode="numeric" maxlength="5" placeholder="es. 64821" style="flex:1;min-width:140px;font-size:22px;letter-spacing:4px">
+    <button id="joinBtn">Entra</button>
+  </div>
+  <p id="codeErr" class="mute" style="color:var(--berry)" hidden>Codice non valido: servono 5 cifre e la prima è il numero dei giocatori (da 5 a 8).</p>
+</section>
+<section id="create" class="panel">
+  <h2>Crea una partita</h2>
+  <label for="nPlayers" class="mute">Quanti siete?</label>
+  <div class="row">
+    <select id="nPlayers" style="flex:1;min-width:140px">
+      <option value="5">5 giocatori</option><option value="6" selected>6 giocatori</option>
+      <option value="7">7 giocatori</option><option value="8">8 giocatori</option>
+    </select>
+    <button id="createBtn">Crea</button>
+  </div>
+</section>
+
+<!-- SEAT -->
+<style>
+.bigcode{font-size:44px;font-weight:600;letter-spacing:8px;color:var(--gold);line-height:1}
+#seats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#seats button{font-size:22px;padding:16px 0;background:var(--paper)}
+#qr{background:#fff;padding:10px;border-radius:10px;align-self:flex-start}
+#qr img,#qr canvas{display:block;max-width:100%}
+</style>
+<section id="invite" class="panel" hidden>
+  <h2>Codice partita</h2>
+  <p class="bigcode mono" id="codeShow"></p>
+  <p class="mute">Ditelo a voce: tutti aprono questa pagina, scrivono il codice e scelgono il proprio numero.</p>
+  <details>
+    <summary>QR da far scansionare</summary>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
+      <label for="linkIn" class="mute" id="linkLabel">Incolla qui il link pubblico di questa pagina (dal menu Condividi). Il QR porta dritti alla partita.</label>
+      <input id="linkIn" type="url" placeholder="https://claude.ai/…">
+      <div id="qr" hidden></div>
+      <p id="qrErr" class="mute" hidden>Il QR non è disponibile su questo dispositivo: usate il codice.</p>
+    </div>
+  </details>
+</section>
+<section id="seat" class="panel" hidden>
+  <h2>Scegli il tuo numero</h2>
+  <p class="mute">Numeratevi a voce in senso orario partendo dal più giovane, che è anche il primo Admin. Tocca solo il tuo numero: gli altri non vanno guardati.</p>
+  <div id="seats"></div>
+  <button class="ghost" id="leaveBtn1">Cambia partita</button>
+</section>
+
+<!-- GAME -->
+<style>
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+nav button{padding:10px 4px;background:transparent;color:var(--mute);border:1px solid var(--line);font-size:14px}
+nav button[aria-selected="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.ticket{background:var(--paper);color:var(--ink);border:2px dashed var(--ink);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:190px;justify-content:center}
+.ticket h3{font-size:30px;font-weight:800}
+.ticket .firma{border-top:1px solid var(--ink);padding-top:10px;font-family:var(--mono);font-size:14px}
+.ticket.talpa h3{color:#b3261e}
+#hold{touch-action:none;user-select:none;-webkit-user-select:none;padding:18px}
+</style>
+<nav id="tabs" hidden role="tablist">
+  <button role="tab" data-tab="ruolo">Ruolo</button>
+  <button role="tab" data-tab="regole">Regole</button>
+  <button role="tab" data-tab="tavolo">Tavolo</button>
+  <button role="tab" data-tab="timer">Timer</button>
+</nav>
+
+<section id="t-ruolo" class="panel" hidden>
+  <p class="mute mono" id="who"></p>
+  <div class="ticket" id="cover"><h3>Biglietto coperto</h3><p>Assicurati che nessuno guardi lo schermo.</p></div>
+  <div class="ticket" id="secret" hidden></div>
+  <button id="hold">Tieni premuto per vedere il ruolo</button>
+  <p class="mute">A fine partita l'accusato tiene premuto e mostra lo schermo a tutti.</p>
+  <button class="ghost" id="leaveBtn2">Esci dalla partita</button>
+</section>
+
+<style>
+#t-regole ol,#t-regole ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+#t-regole h3{font-size:19px;margin-top:6px;color:var(--gold)}
+#t-regole table{border-collapse:collapse;width:100%;font-size:14px}
+#t-regole td{border-top:1px solid var(--line);padding:6px 6px 6px 0;vertical-align:top}
+#t-regole td:first-child{font-family:var(--mono);white-space:nowrap;color:var(--gold)}
+</style>
+<section id="t-regole" class="panel" hidden>
+  <h2>Regole</h2>
+  <p>Uno di noi, la Talpa, sposta i colleghi tra i Cattivi. Gli Elfi vincono se scoprono chi è e qual è la sua firma.</p>
+  <h3>Ogni notte (sono 3)</h3>
+  <ol>
+    <li><b>Scrittura.</b> Su un foglietto, in STAMPATELLO: gli Elfi chi sospettano (mai sé stessi); la Talpa la vittima più una stella ★.</li>
+    <li><b>Lettura.</b> L'Admin mescola e legge senza mostrare: prima le segnalazioni, poi il nome con la stella. Il più segnalato è il Chiacchierato e non fa query (in parità, nessuno).</li>
+    <li><b>Query.</b> Dalla sinistra dell'Admin, una domanda a testa a chi si vuole. Risposta: solo SÌ o NO.</li>
+    <li><b>Discussione.</b> Due minuti di timer.</li>
+  </ol>
+  <h3>Le tre leggi</h3>
+  <ul>
+    <li>Gli Elfi dicono sempre il vero, anche da Admin.</li>
+    <li>La Talpa può mentire sempre, anche da Admin.</li>
+    <li>Nessuno dichiara mai cosa ha scritto. Parlano solo le query.</li>
+  </ul>
+  <h3>Come si fa una query</h3>
+  <p>Due condizioni «la notte X hai scritto [nome]», due nomi diversi, unite da E oppure O. NON è facoltativo.</p>
+  <ul class="mono" style="font-size:14px">
+    <li>«Stanotte hai scritto Marta O Luca?»</li>
+    <li>«Hai scritto Marta la prima notte E Luca stanotte?»</li>
+    <li>«Stanotte NON hai scritto Marta E NON hai scritto Luca?»</li>
+  </ul>
+  <h3>Le 6 firme</h3>
+  <p class="mute">La Talpa ne ha una e colpisce solo chi la rispetta. Può colpire due volte la stessa persona, e sé stessa se rientra. Se nessuno la rispetta, colpisce chi vuole.</p>
+  <table>
+    <tr><td>Il Rosso</td><td>chi indossa qualcosa di rosso</td></tr>
+    <tr><td>I Nomi Corti</td><td>chi ha un nome di 5 lettere o meno</td></tr>
+    <tr><td>I Vicini</td><td>chi le siede accanto</td></tr>
+    <tr><td>I Grandi</td><td>chi è più vecchio di lei</td></tr>
+    <tr><td>La Vendetta</td><td>chi le ha già fatto una query</td></tr>
+    <tr><td>Gli Admin</td><td>chi è o è già stato Admin</td></tr>
+  </table>
+  <h3>Finale</h3>
+  <ol>
+    <li><b>Voto a catena.</b> Parte l'ultima vittima, ad alta voce, poi in senso orario. In parità vince la Talpa.</li>
+    <li><b>Profilo.</b> L'accusato tace; gli altri dichiarano la firma a maggioranza in un minuto.</li>
+    <li><b>Rivelazione.</b> Persona sbagliata: vince la Talpa. Persona giusta ma firma sbagliata: pareggio. Tutto giusto: vincono gli Elfi.</li>
+  </ol>
+</section>
+
+<style>
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cols h3{font-size:18px;margin-bottom:6px}
+.cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cols li{display:flex;gap:6px;align-items:center;justify-content:space-between;background:var(--pine);border:1px solid var(--line);border-radius:8px;padding:6px 8px;overflow-wrap:anywhere}
+.cols li button{padding:4px 8px;font-size:13px;flex:none}
+#bad h3{color:var(--berry)}
+.star{color:var(--gold);font-family:var(--mono)}
+</style>
+<section id="t-tavolo" class="panel" hidden>
+  <h2>Tavolo</h2>
+  <p class="mute">Basta che lo tenga una persona, al posto del foglio centrale. Resta solo su questo telefono.</p>
+  <div class="row">
+    <button class="ghost" id="nightDown" aria-label="Notte precedente">−</button>
+    <p class="mono" id="nightShow" style="flex:1;text-align:center;font-size:18px"></p>
+    <button class="ghost" id="nightUp" aria-label="Notte successiva">+</button>
+  </div>
+  <form id="nameForm" class="row">
+    <input id="nameIn" maxlength="20" placeholder="Aggiungi un nome" style="flex:1;min-width:140px" aria-label="Nome del giocatore">
+    <button>Aggiungi</button>
+  </form>
+  <div class="cols">
+    <div id="good"><h3>Buoni</h3><ul id="goodList"></ul></div>
+    <div id="bad"><h3>Cattivi</h3><ul id="badList"></ul></div>
+  </div>
+  <p class="mute" id="emptyTable">Scrivi i nomi di tutti. Poi, a ogni lettura, tocca la vittima per spostarla tra i Cattivi.</p>
+</section>
+
+<style>
+#clock{font-size:72px;font-weight:600;text-align:center;line-height:1}
+#clock.done{color:var(--berry)}
+</style>
+<section id="t-timer" class="panel" hidden>
+  <h2>Discussione</h2>
+  <p id="clock" class="mono">2:00</p>
+  <div class="row" style="justify-content:center">
+    <button id="tStart">Avvia</button>
+    <button class="ghost" id="tReset">Azzera</button>
+  </div>
+  <p class="mute" style="text-align:center">Due minuti per notte. Per il profilo finale ne basta uno.</p>
+</section>
+
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const KEY = 'lista-cattivi-v1';
+const FIRME = [
+  ['IL ROSSO', 'Colpisci solo chi indossa qualcosa di rosso.'],
+  ['I NOMI CORTI', 'Colpisci solo chi ha un nome di 5 lettere o meno.'],
+  ['I VICINI', 'Colpisci solo chi siede accanto a te.'],
+  ['I GRANDI', 'Colpisci solo chi è più vecchio di te.'],
+  ['LA VENDETTA', 'Colpisci solo chi ti ha già fatto una query.'],
+  ['GLI ADMIN', 'Colpisci solo chi è o è già stato Admin.']
+];
+let state = { code: '', seat: 0, tab: 'ruolo', night: 1, names: [] };
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+const validCode = c => /^[5-8]\d{4}$/.test(c);
+
+// Stesso codice = stessa distribuzione su tutti i telefoni, senza server.
+function deal(code) {
+  let a = (Number(code) * 2654435761) >>> 0;
+  const rnd = () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  rnd(); rnd();
+  const n = Number(code[0]);
+  return { n, talpa: 1 + Math.floor(rnd() * n), firma: Math.floor(rnd() * 6) };
+}
+
+function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+
+function render() {
+  const inGame = validCode(state.code), seated = inGame && state.seat > 0;
+  $('home').hidden = $('create').hidden = inGame;
+  $('invite').hidden = !inGame || seated;
+  $('seat').hidden = !inGame || seated;
+  $('tabs').hidden = !seated;
+  for (const t of ['ruolo', 'regole', 'tavolo', 'timer']) $('t-' + t).hidden = !seated || state.tab !== t;
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === state.tab));
+  if (inGame) {
+    $('codeShow').textContent = state.code;
+    const d = deal(state.code), box = $('seats');
+    box.textContent = '';
+    for (let i = 1; i <= d.n; i++) { const b = el('button', String(i)); b.onclick = () => { state.seat = i; state.tab = 'ruolo'; save(); render(); }; box.append(b); }
+    if (seated) {
+      $('who').textContent = 'Partita ' + state.code + ' · giocatore ' + state.seat + ' di ' + d.n;
+      const s = $('secret'); s.textContent = '';
+      if (state.seat === d.talpa) {
+        s.className = 'ticket talpa';
+        s.append(el('h3', 'TALPA ★'), el('p', 'Di notte scrivi la tua vittima e disegna una stella. Puoi mentire sempre: fingi di essere un Elfo.'),
+          el('p', 'FIRMA: ' + FIRME[d.firma][0] + '. ' + FIRME[d.firma][1] + ' Se nessuno la rispetta, colpisci chi vuoi.', 'firma'));
+      } else {
+        s.className = 'ticket';
+        s.append(el('h3', 'ELFO'), el('p', 'Di notte scrivi chi sospetti, mai il tuo nome. Rispondi sempre il vero, solo SÌ o NO. Non dire mai cosa hai scritto.'));
+      }
+    }
+    drawQR();
+  }
+  renderTable();
+}
+
+function renderTable() {
+  $('nightShow').textContent = 'Notte ' + state.night + ' di 3';
+  const g = $('goodList'), b = $('badList'); g.textContent = ''; b.textContent = '';
+  state.names.forEach((p, i) => {
+    const li = el('li'); li.append(el('span', p.n));
+    if (!p.c) {
+      const mv = el('button', '★ colpito'); mv.onclick = () => { p.c = 1; save(); renderTable(); };
+      const rm = el('button', '×', 'ghost'); rm.setAttribute('aria-label', 'Togli ' + p.n); rm.onclick = () => { state.names.splice(i, 1); save(); renderTable(); };
+      const r = el('span'); r.className = 'row'; r.append(mv, rm); li.append(r); g.append(li);
+    } else {
+      const st = el('span', '★'.repeat(p.c), 'star');
+      const more = el('button', '+★'); more.setAttribute('aria-label', 'Colpito di nuovo'); more.onclick = () => { p.c++; save(); renderTable(); };
+      const less = el('button', '−', 'ghost'); less.setAttribute('aria-label', 'Togli una stella'); less.onclick = () => { p.c--; save(); renderTable(); };
+      const r = el('span'); r.className = 'row'; r.append(st, more, less); li.append(r); b.append(li);
+    }
+  });
+  $('emptyTable').hidden = state.names.length > 0;
+}
+
+function drawQR() {
+  const own = location.protocol === 'https:' && !/claude|anthropic/.test(location.hostname) ? location.origin + location.pathname : '';
+  $('linkIn').hidden = $('linkLabel').hidden = !!own;
+  const link = own || $('linkIn').value.trim(), box = $('qr');
+  box.textContent = ''; box.hidden = true; $('qrErr').hidden = true;
+  if (!/^https:\/\/\S+$/.test(link)) return;
+  if (typeof QRCode === 'undefined') { $('qrErr').hidden = false; return; }
+  try { new QRCode(box, { text: link.split('#')[0] + '#g' + state.code, width: 220, height: 220 }); box.hidden = false; }
+  catch (e) { $('qrErr').hidden = false; }
+}
+
+function enter(code) {
+  if (!validCode(code)) { $('codeErr').hidden = false; return; }
+  $('codeErr').hidden = true;
+  if (code !== state.code) { state.seat = 0; state.names = []; state.night = 1; }
+  state.code = code; save(); render();
+}
+function leave() { state.code = ''; state.seat = 0; save(); render(); }
+
+$('joinBtn').onclick = () => enter($('codeIn').value.trim());
+$('codeIn').addEventListener('keydown', e => { if (e.key === 'Enter') enter($('codeIn').value.trim()); });
+$('createBtn').onclick = () => enter($('nPlayers').value + String(Math.floor(Math.random() * 10000)).padStart(4, '0'));
+$('leaveBtn1').onclick = leave; $('leaveBtn2').onclick = leave;
+$('linkIn').addEventListener('input', drawQR);
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { state.tab = b.dataset.tab; hide(); save(); render(); });
+
+// Ruolo: visibile solo mentre si tiene premuto.
+const hold = $('hold');
+function show() { $('secret').hidden = false; $('cover').hidden = true; hold.textContent = 'Rilascia per nascondere'; }
+function hide() { $('secret').hidden = true; $('cover').hidden = false; hold.textContent = 'Tieni premuto per vedere il ruolo'; }
+hold.addEventListener('pointerdown', e => { e.preventDefault(); show(); });
+for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) hold.addEventListener(ev, hide);
+hold.addEventListener('contextmenu', e => e.preventDefault());
+hold.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); show(); } });
+hold.addEventListener('keyup', hide); hold.addEventListener('blur', hide);
+document.addEventListener('visibilitychange', hide);
+
+// Tavolo
+$('nameForm').addEventListener('submit', e => { e.preventDefault(); const v = $('nameIn').value.trim(); if (!v || state.names.length >= 8) return; state.names.push({ n: v, c: 0 }); $('nameIn').value = ''; save(); renderTable(); });
+$('nightUp').onclick = () => { state.night = Math.min(3, state.night + 1); save(); renderTable(); };
+$('nightDown').onclick = () => { state.night = Math.max(1, state.night - 1); save(); renderTable(); };
+
+// Timer
+let endAt = 0, left = 120, tick = null;
+function paint() { const s = Math.max(0, Math.ceil(left)); $('clock').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); $('clock').classList.toggle('done', s === 0); }
+function stop() { clearInterval(tick); tick = null; $('tStart').textContent = 'Avvia'; }
+$('tStart').onclick = () => {
+  if (tick) { stop(); return; }
+  if (left <= 0) left = 120;
+  endAt = Date.now() + left * 1000; $('tStart').textContent = 'Pausa';
+  tick = setInterval(() => { left = (endAt - Date.now()) / 1000; if (left <= 0) { left = 0; stop(); try { navigator.vibrate && navigator.vibrate([300, 150, 300]); } catch (e) {} } paint(); }, 200);
+};
+$('tReset').onclick = () => { stop(); left = 120; paint(); };
+
+function start(hot) {
+  Object.assign(state, load(), hot || {});
+  if (!Array.isArray(state.names)) state.names = [];
+  const m = /^#g([5-8]\d{4})$/.exec(location.hash);
+  if (m && m[1] !== state.code) { state.code = m[1]; state.seat = 0; state.names = []; state.night = 1; }
+  save(); render(); paint();
+}
+window.claude?.hot?.snapshot?.(() => state);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
