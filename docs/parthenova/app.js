@@ -152,10 +152,12 @@ const testata=(()=>{
 const compatto=matchMedia('(max-width:64em),(max-aspect-ratio:1/1)');
 const adatta=()=>{
   const S=$('.servizi'),T=$('.strati'),V=$('.napoli'),box=e=>e.getBoundingClientRect(),H=innerHeight;
-  if(compatto.matches)return[S,T,V].forEach(s=>s.classList.add('sciolta'));
   [S,T,V].forEach(s=>s.classList.remove('sciolta'));
   const fuori=(s,no)=>s.classList.toggle('sciolta',fermo||no);
   const no1=$$('#lista li').some(x=>{const d=x.firstElementChild,i=x.lastElementChild;return x.offsetTop+d.offsetTop+d.offsetHeight>H-40||x.offsetTop+d.offsetTop<60||i.offsetHeight<130});
+  fuori(S,no1);
+  // su telefono e tablet solo i servizi restano fermi; team e Vesuvio scorrono in ordine
+  if(compatto.matches)return[T,V].forEach(s=>s.classList.add('sciolta'));
   const t=box($('.pin')).top,it=box($('.intro')),v=voci.map(box),W=document.documentElement.clientWidth;
   const no2=[it,...v].some(x=>x.bottom-t>H-8||x.top-t<56||x.right>W)||box($('#strati')).height<150
     ||v.some((a,i)=>v.some((b,k)=>k>i&&a.left<b.right&&b.left<a.right&&a.top<b.bottom-1&&b.top<a.bottom-1))
@@ -163,7 +165,7 @@ const adatta=()=>{
   // il testo deve starci e al vulcano deve restare spazio per vedersi grande e intero
   const f=box($('.fisso')),d=$('.fisso p'),w=box($('#vesuvio')),largo=Math.min(w.width,w.height*4/3);
   const no3=box(d).bottom-f.top>H-12||largo<Math.min(300,innerWidth*.72);
-  fuori(S,no1);fuori(T,no2);fuori(V,no3);
+  fuori(T,no2);fuori(V,no3);
 };
 {
   let l=innerWidth,a=innerHeight;

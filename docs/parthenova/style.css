@@ -160,6 +160,14 @@ footer a{text-decoration:none;padding:7px 0;transition:color .2s;overflow-wrap:a
  form.apassi{min-height:0}.apassi .passo.qui{min-height:min(200px,34svh)}.comandi{margin-top:0}
  .colonne{grid-template-columns:1fr 1fr 1.4fr;gap:32px 24px}.colonne>div{grid-column:1/-1}.colonne p{max-width:none}
 }
+/* Servizi in verticale: restano fermi e si danno il cambio scorrendo, oggetto sopra e nome sotto */
+@media(max-aspect-ratio:1/1),(max-width:35em){
+ .servizi:not(.sciolta){height:280vh}
+ .servizi:not(.sciolta) #lista li{grid-template-columns:minmax(0,1fr);align-content:center;gap:clamp(18px,4svh,44px);inset:72px var(--g) 32px}
+ .servizi:not(.sciolta) #lista li>div{order:1}.servizi:not(.sciolta) #lista img{height:min(46svh,78vw)}
+ .servizi:not(.sciolta) #lista h3{font-size:clamp(1.75rem,4.6vw,2.5rem)}.servizi:not(.sciolta) #lista p{margin-top:8px;font-size:1rem}
+ .servizi:not(.sciolta) .ferma{padding-top:92px}.servizi:not(.sciolta) .corsa{width:auto;right:var(--g);bottom:clamp(24px,4svh,48px)}
+}
 /* Verticale: titolo, sirena che riempie lo spazio che resta, invito */
 @media(max-aspect-ratio:1/1),(max-width:35em){
  .hero{justify-content:flex-start;gap:clamp(4px,1svh,14px);padding-block:clamp(84px,9svh,112px) 24px}
