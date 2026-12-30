@@ -3,152 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Parthenova Development - Software su misura, fatto a Napoli</title>
-<meta name="description" content="Bozza della nuova home di Parthenova Development, studio software di Napoli.">
+<title>Parthenova Development: software su misura, Napoli</title>
+<meta name="description" content="Parthenova Development, studio di sviluppo software a Napoli: software personalizzato, videogiochi, design UI e UX, AI, AR e VR.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Jost:ital,wght@0,200;0,300;1,600&family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="font/jost-200.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<a class="skip" href="#main">Vai al contenuto</a>
+<a class="skip" href="#main" data-en="Skip to content">Vai al contenuto</a>
 <header>
-  <a class="marchio" href="#top" aria-label="Parthenova, inizio pagina"><i class="sirenetta"></i><i class="logo"></i></a>
-  <nav aria-label="Principale"><a href="#servizi">Servizi</a><a href="#team">Il team</a><a href="#metodo">Come lavoriamo</a><a href="#nome">Il nome</a></nav>
-  <a class="btn small" href="#contatti">Scrivici</a>
+  <a class="marchio" href="#top" aria-label="Parthenova"><i class="sirenetta"></i><i class="logo"></i></a>
+  <nav aria-label="Menu"><a href="#servizi" data-en="Services">Servizi</a><a href="#team" data-en="The team">Il team</a><a href="#metodo" data-en="How we work">Come lavoriamo</a><a href="#chi-siamo" data-en="About">Chi siamo</a></nav>
+  <button class="lingua" type="button"></button>
+  <a class="btn small" href="#contatti" data-en="Start a project">Avvia un progetto</a>
   <button class="btn small apri" type="button" aria-haspopup="dialog" aria-controls="menu">Menu</button>
 </header>
-<dialog id="menu" aria-label="Menu"><a href="#servizi">Servizi</a><a href="#team">Il team</a><a href="#metodo">Come lavoriamo</a><a href="#nome">Il nome</a><a class="btn" href="#contatti">Scrivici</a><button type="button">Chiudi</button></dialog>
+<dialog id="menu" aria-label="Menu"><a href="#servizi" data-en="Services">Servizi</a><a href="#team" data-en="The team">Il team</a><a href="#metodo" data-en="How we work">Come lavoriamo</a><a href="#chi-siamo" data-en="About">Chi siamo</a><a class="btn" href="#contatti" data-en="Start a project">Avvia un progetto</a><button type="button" data-en="Close">Chiudi</button></dialog>
 <main id="main">
 
 <section class="hero" id="top">
-  <h1><span class="dietro"><i>Software</i></span> <span class="dietro rame"><i>su misura,</i></span> <span class="davanti"><i>fatto a Napoli.</i></span></h1>
-  <canvas id="sirena" width="1200" height="1200" role="img" aria-label="La sirena del marchio Parthenova in rame, con la supernova accesa sul palmo della mano"></canvas>
-  <p class="sotto">Applicazioni web, app per iPhone e Android, videogiochi.</p>
+  <div class="titolo-hero">
+    <p class="occhiello" data-en="Software development studio, Naples">Studio di sviluppo software, Napoli</p>
+    <h1><span><i data-en="Born from">Nata da</i></span> <span class="rame"><i data-en="Parthenope.">Partenope.</i></span> <span><i data-en="Built for Tomorrow.">Costruita per il Domani.</i></span></h1>
+  </div>
+  <canvas id="sirena" width="1200" height="1200" role="img" aria-label="La sirena del marchio Parthenova in rame, con la supernova accesa sul palmo della mano" data-en-label="The copper siren of the Parthenova logo, holding a glowing supernova in her palm"></canvas>
+  <div class="invito">
+    <p data-en="We craft bespoke digital products, from complex web platforms to native mobile experiences, with the craftsmanship Naples has always demanded.">Realizziamo prodotti digitali su misura, da piattaforme web complesse ad applicazioni mobile native, con l'artigianalità che Napoli ha sempre richiesto.</p>
+    <div class="azioni"><a class="btn" href="#contatti" data-en="Start a project">Avvia un progetto</a><a class="freccia" href="#contatti" data-scelta="s-impresa" data-en="Build your business">Crea la tua impresa</a></div>
+  </div>
+  <p class="coord">40.8518° N, 14.2681° E<br><b data-en="Naples, Italy">Napoli, Italia</b></p>
+  <p class="motto" lang="en">IDEAS. EXPERTISE.<br> <b>INNOVATION.</b></p>
 </section>
 
 <section class="servizi" id="servizi">
   <div class="ferma">
-    <h2>Cosa sviluppiamo</h2>
+    <h2 class="occhiello" data-en="What we build">Cosa realizziamo</h2>
     <ul id="lista">
-      <li><div><h3>Software personalizzato</h3><p>Applicazioni costruite attorno al modo in cui lavora la tua azienda. Se hai già un sistema vecchio, lo rimoderniamo.</p></div><img src="software.webp" alt="" width="1000" height="750"></li>
-      <li><div><h3>Applicazioni web</h3><p>Dal sito aziendale alla piattaforma SaaS. Curiamo la velocità di caricamento quanto la facilità d'uso.</p></div><img src="web.webp" alt="" width="1000" height="750"></li>
-      <li><div><h3>App mobile</h3><p>Per iPhone e Android, native oppure con un'unica base di codice. Lo decidiamo insieme.</p></div><img src="mobile.webp" alt="" width="1000" height="750"></li>
-      <li><div><h3>Videogiochi</h3><p>Dall'idea al rilascio, compresi gameplay, backend e tecnologie in tempo reale.</p></div><img src="game.webp" alt="" width="1000" height="750"></li>
-      <li><div><h3>UI e UX design</h3><p>Prima la ricerca, poi i prototipi da provare. Le schermate definitive arrivano dopo.</p></div><img src="ux.webp" alt="" width="1000" height="750"></li>
-      <li><div><h3>AI, AR e VR</h3><p>Intelligenza artificiale dentro i prodotti, realtà aumentata e realtà virtuale.</p></div><img src="xr.webp" alt="" width="1000" height="750"></li>
+      <li><div><h3 data-en="Custom software">Software personalizzato</h3><p data-en="Built around the way you work.">Costruito sul tuo modo di lavorare.</p></div><img src="software.webp?v=3" alt=""></li>
+      <li><div><h3 data-en="Video games">Videogiochi</h3><p data-en="Bespoke, from concept to release.">Su misura, dal concept al rilascio.</p></div><img src="game.webp?v=3" alt=""></li>
+      <li><div><h3 data-en="UI and UX design">Design UI e UX</h3><p data-en="Beautiful interfaces, easy to use.">Interfacce belle e facili da usare.</p></div><img src="ux.webp?v=3" alt=""></li>
+      <li><div><h3 data-en="AI, AR and VR">AI, AR e VR</h3><p data-en="Visionary ideas, tangible products.">Idee visionarie, prodotti concreti.</p></div><img src="xr.webp?v=3" alt=""></li>
     </ul>
     <i class="corsa" aria-hidden="true"></i>
   </div>
 </section>
 
 <section class="strati" id="team">
-  <div class="pin">
-    <div class="intro"><h2>Un team per tutto il progetto</h2><p>Chi disegna le schermate lavora accanto a chi scrive il backend e a chi gestisce i server. Tu parli sempre con la stessa persona.</p></div>
-    <div class="modello"><canvas id="strati" width="800" height="800" role="img" aria-label="La sirena di rame si separa in quattro strati"></canvas>
+  <div class="corsia"><div class="pin">
+    <div class="intro"><h2 data-en="One team for the whole project">Un team per tutto il progetto</h2></div>
+    <div class="modello"><canvas id="strati" width="800" height="800" role="img" aria-label="La sirena di rame si separa in quattro strati" data-en-label="The copper siren splits into four layers"></canvas>
       <ol>
-        <li><b>Design</b><span>Ricerca, prototipi, interfacce</span></li>
-        <li><b>Frontend</b><span>Quello che si vede e si tocca</span></li>
-        <li><b>Backend</b><span>Logica, dati, integrazioni</span></li>
-        <li><b>Infrastruttura</b><span>Server e rilasci</span></li>
+        <li><b data-en="Design">Design</b></li>
+        <li><b data-en="Frontend">Frontend</b></li>
+        <li><b data-en="Backend">Backend</b></li>
+        <li><b data-en="Business building">Sviluppo di impresa</b></li>
       </ol>
     </div>
-  </div>
+  </div></div>
+  <div class="slancio"><p data-en="Turn your idea into reality with &lt;em&gt;Parthenova&lt;/em&gt;">Rendi la tua idea realtà con <em>Parthenova</em></p><a class="btn" href="#contatti" data-en="Tell us your idea">Raccontaci la tua idea</a></div>
 </section>
 
 <section class="metodo" id="metodo">
-  <h2>Come lavoriamo</h2>
+  <div><h2 data-en="People first, lines of code second">Prima delle righe di codice, le persone</h2></div>
   <dl>
-    <div><dt>Cicli brevi</dt><dd>Pubblichiamo spesso versioni che puoi usare, così correggi la rotta quando costa ancora poco.</dd></div>
-    <div><dt>Tempi onesti</dt><dd>Se una funzione richiede più del previsto te lo diciamo subito, senza gergo.</dd></div>
-    <div><dt>Obiettivo concordato</dt><dd>Partiamo dal problema da risolvere e misuriamo il lavoro su quello, non sulle ore.</dd></div>
-    <div><dt>Codice documentato</dt><dd>Chi ci metterà le mani fra qualche anno deve poterlo capire.</dd></div>
+    <div><dt data-en="We start with you">Partiamo da te</dt><dd data-en="Your story first, then the software.">Prima la tua storia, poi il software.</dd></div>
+    <div><dt data-en="You talk to a person">Parli con una persona</dt><dd data-en="Always the same one, in plain words.">Sempre la stessa, con parole semplici.</dd></div>
+    <div><dt data-en="We tell you the truth">Ti diciamo la verità</dt><dd data-en="If there is a better way, we find it together.">Se c'è una strada migliore, la cerchiamo insieme.</dd></div>
+    <div><dt data-en="We stay by your side">Restiamo al tuo fianco</dt><dd data-en="Even after delivery.">Anche dopo la consegna.</dd></div>
   </dl>
 </section>
 
-<section class="nome" id="nome">
-  <img src="notte.webp" alt="La sirena di rame vista da vicino, illuminata dalla supernova che tiene in mano" loading="lazy" width="1600" height="1000">
-  <div><h2>Partenope più nova</h2>
-  <p>Partenope è la sirena da cui prende nome la città greca diventata poi Napoli. Una nova è una stella che all'improvviso diventa molto più luminosa. Nel nostro marchio la sirena la tiene sul palmo.</p></div>
-</section>
-
-<section class="napoli" id="napoli">
+<section class="napoli" id="chi-siamo">
   <div class="fisso">
-    <canvas id="vesuvio" width="1040" height="780" role="img" aria-label="Il Vesuvio costruito con lastre di rame sovrapposte, con il cratere acceso"></canvas>
-    <div><h2>Lavoriamo sotto il Vesuvio</h2>
-    <p>Napoli è uno dei poli tecnologici più sottovalutati d'Europa. Restiamo qui anche per far cambiare idea a chi la pensa così.</p></div>
+    <canvas id="vesuvio" width="1040" height="780" role="img" aria-label="Il Vesuvio costruito con lastre di rame sovrapposte, con il cratere acceso" data-en-label="Mount Vesuvius built from stacked copper plates, with a glowing crater"></canvas>
+    <div><h2 data-en="Innovation meets tradition">L'innovazione incontra la tradizione</h2>
+    <p data-en="From the thousand-year tradition of Parthenope to the disruptive power of an exploding nova: Parthenova Development S.r.l. follows in the footsteps of the tailoring heritage and determination of the Neapolitan people, offering its clients products of the highest quality, built around real needs.">Dalla tradizione millenaria di Partenope alla potenza dirompente di una nova che esplode: Parthenova Development S.r.l. ripercorre le orme della storia sartoriale e della determinazione del popolo napoletano, offrendo ai suoi clienti prodotti di altissima qualità costruiti sulla base di esigenze reali.</p></div>
   </div>
 </section>
 
 <section class="contatti" id="contatti">
   <div class="lato">
-    <h2>Raccontaci cosa ti serve</h2>
-    <p>Rispondiamo entro 24 ore. Se preferisci, scrivi o chiama direttamente.</p>
-    <address>
-      <a href="mailto:hello.parthenova@gmail.com">hello.parthenova@gmail.com</a>
-      <a href="tel:+393468695915">+39 346 869 5915</a>
-      <span>Via Giacinto Gigante 5–7, Casavatore (Napoli)</span>
-    </address>
-    <svg class="curve" viewBox="40 40 440 440" aria-hidden="true"><path pathLength="1" d="M270 434L276 435L281 434L287 433L292 432L297 431L302 430L307 429L313 428L316 426L320 424L326 424L331 425L336 426L341 427L346 429L351 430L356 431L362 432L369 431L374 431L379 429L382 427L386 424L389 421L392 417L394 413L396 409L398 405L400 400L402 396L404 392L406 388L410 385L413 382L417 380L421 377L424 375L428 373L432 371L436 368L439 365L442 362L444 358L447 354L448 349L449 344L449 339L449 333L449 328L448 321L447 316L447 310L447 304L448 298L449 294L452 289L454 285L456 282L458 278L460 274L463 270L465 266L467 262L469 257L470 252L471 247L471 241L470 235L470 230L469 225L467 220L466 215L464 210L463 206L461 201L459 197L457 193L455 189L453 185L451 181L448 176L446 173L444 169L441 165L438 161L436 158L433 155L429 152L427 149L423 145L420 143L417 139L415 136L412 133L409 129L407 125L404 122L402 118L399 114L396 111L392 108L389 105L385 103L381 101L376 100L371 99L365 98L360 98L354 97L347 97L343 96L338 95L333 93L329 91L325 89L322 86L319 83L316 79L313 76L310 73L307 70L303 67L299 65L295 63L290 61L284 61L278 61L273 62L267 63L262 64L257 65L251 65L246 64L241 62L237 60L233 58L228 56L225 54L221 52L216 50L212 48L207 47L202 45L197 44L191 44L186 45L181 46L177 48L174 51L171 55L168 58L166 62L164 67L163 72L161 76L160 81L159 86L157 91L156 96L154 100L151 104L149 107L145 110L141 112L137 114L132 115L128 117L123 118L118 120L114 122L110 125L107 128L104 130L102 134L99 138L97 143L96 148L95 153L93 158L92 163L91 167L89 171L87 175L84 179L81 182L78 185L74 189L72 191L68 194L65 197L62 200L59 204L56 207L54 211L52 216L51 221L51 227L52 233L53 238L55 243L56 247L58 252L60 256L62 259L65 264L66 268L68 272L72 276L74 279L77 282L79 286L82 289L84 293L87 297L89 301L92 304L94 308L97 312L100 315L103 318L106 321L109 325L112 328L114 331L117 335L120 339L122 343L125 346L128 350L130 353L133 356L137 360L139 362L143 365L146 368L150 371L154 373L158 376L161 379L164 381L168 385L170 387L173 391L176 394L179 397L182 401L185 404L189 407L192 410L196 412L200 413L205 415L211 415L217 416L222 416L228 417L233 418L237 419L242 422L246 424L249 426L254 428L258 431L262 432L267 434Z"/><path pathLength="1" d="M269 421L274 421L279 421L284 419L289 417L293 415L295 412L298 408L301 405L304 401L308 398L312 397L318 396L323 397L328 398L333 400L338 401L343 403L347 404L354 404L360 404L364 402L367 400L370 396L373 392L375 387L376 382L377 378L379 374L381 369L383 366L387 362L391 360L395 358L400 356L403 355L408 352L412 350L415 347L418 344L419 340L421 334L420 328L419 322L418 317L417 313L416 307L415 302L415 295L417 290L419 287L421 283L424 279L427 276L429 273L432 269L435 266L437 262L439 257L440 252L441 247L441 241L440 236L439 231L437 226L435 222L433 218L431 215L428 210L426 206L424 202L422 197L420 194L418 189L416 185L413 181L411 178L408 175L405 172L401 169L398 166L395 163L392 160L389 156L386 153L384 149L381 145L379 141L376 138L374 135L370 132L366 129L362 127L357 126L352 125L347 124L341 124L335 123L330 122L325 121L320 119L316 117L313 114L310 112L307 109L303 105L300 102L297 99L294 97L290 94L285 93L279 92L273 93L268 94L264 96L259 97L253 98L247 97L242 96L238 94L235 91L231 89L227 86L224 83L220 81L217 78L212 76L208 74L202 73L199 73L194 74L189 77L186 80L183 83L181 87L179 92L178 97L177 102L176 107L175 112L173 117L172 122L170 126L168 130L164 133L160 135L156 137L151 138L146 139L141 141L138 143L134 145L130 148L128 151L125 155L123 160L122 165L121 170L119 175L118 180L116 184L114 188L111 191L108 195L105 197L102 200L98 203L94 206L92 209L88 212L86 216L84 220L83 225L83 231L84 236L86 240L88 243L91 247L93 251L96 255L98 259L100 263L102 268L103 273L103 278L103 284L103 289L103 294L105 298L108 302L110 305L113 309L116 313L119 316L122 320L124 323L127 326L129 330L132 334L134 338L137 341L139 345L143 349L145 352L149 355L152 357L155 360L159 363L163 365L166 368L170 371L173 374L176 377L179 380L181 383L184 387L187 391L190 393L194 397L197 399L201 401L206 403L211 404L217 404L223 404L228 405L235 406L239 407L243 409L247 411L252 413L256 416L259 418L264 419L269 421Z"/><path pathLength="1" d="M265 407L271 408L277 408L280 406L283 402L286 398L289 395L291 391L293 387L296 383L299 381L303 379L309 378L314 379L319 380L324 382L329 383L334 384L339 385L345 385L349 383L353 381L356 377L358 374L359 369L361 364L362 359L364 355L367 351L370 348L374 346L378 344L382 342L386 340L391 338L394 335L397 332L399 328L400 323L400 318L399 312L398 307L397 302L396 295L397 290L399 285L401 281L403 277L406 274L409 271L412 267L414 263L416 259L418 255L419 249L419 246L418 240L417 236L415 231L413 227L411 223L408 218L407 215L405 210L403 206L401 201L399 197L397 194L394 190L391 186L388 183L386 180L382 176L380 174L377 170L374 166L371 163L369 160L366 156L363 153L360 149L357 146L353 144L349 142L345 140L340 139L335 138L330 136L325 135L320 134L315 132L312 130L308 128L304 125L300 123L297 120L293 118L289 115L284 114L279 113L273 113L268 114L263 115L257 115L252 116L247 115L242 114L237 112L233 109L230 107L226 104L222 102L219 99L215 97L211 96L205 95L200 96L196 98L193 102L191 107L190 111L189 116L188 122L187 127L185 132L184 136L181 140L179 143L175 146L171 149L168 151L163 153L159 154L154 156L150 159L147 161L144 165L142 169L140 173L139 178L138 183L137 188L135 192L133 196L130 200L127 204L124 206L120 210L118 212L114 216L112 218L109 222L108 227L108 233L109 238L111 242L113 247L115 251L117 254L119 258L122 263L123 267L125 272L126 277L126 283L126 289L127 294L128 300L129 305L130 309L133 314L135 317L138 321L140 325L143 329L145 333L147 336L150 340L153 343L156 346L159 349L163 352L166 355L170 357L173 360L176 362L180 366L182 369L186 372L188 376L191 379L194 382L197 386L200 388L205 391L208 392L215 393L220 393L226 393L232 394L237 395L242 396L247 398L251 400L254 402L259 405L263 406Z"/><path pathLength="1" d="M263 393L268 394L272 392L276 390L279 386L282 383L284 379L286 375L289 371L291 367L294 364L299 362L303 362L308 364L313 366L317 367L321 369L326 370L333 371L338 370L342 367L345 364L347 360L349 355L350 350L352 346L354 342L357 339L360 336L365 334L369 332L373 330L377 328L380 325L383 321L384 316L384 310L384 304L383 299L383 293L383 288L385 283L387 279L390 275L392 271L395 268L397 264L399 259L401 255L402 249L401 243L400 238L399 233L397 229L396 225L394 220L392 215L391 211L389 206L387 202L385 198L382 194L380 191L377 187L374 184L371 180L369 177L366 174L363 170L360 166L357 163L355 160L351 156L348 154L345 151L340 149L336 148L331 146L326 144L321 143L317 141L313 140L308 138L304 135L300 133L297 131L293 129L288 127L284 125L278 124L273 124L268 124L262 125L257 125L252 125L246 125L241 123L236 122L232 120L227 118L223 116L218 114L214 113L209 113L205 115L202 118L200 122L198 127L196 132L195 135L192 140L190 144L187 147L185 150L181 153L177 156L174 159L170 161L166 163L163 165L159 168L156 171L153 175L151 179L150 184L148 189L147 194L145 197L143 202L140 206L138 210L135 213L132 216L129 220L127 223L125 227L124 233L124 237L126 242L128 247L130 251L132 254L134 258L137 262L139 266L141 269L143 274L144 280L144 285L145 292L146 297L147 302L149 307L150 311L151 316L153 321L154 326L156 330L159 334L161 337L164 340L168 343L171 346L175 349L178 351L181 354L185 357L188 360L191 364L194 367L196 371L199 374L202 377L206 380L210 382L215 383L220 384L226 384L232 384L238 384L243 386L247 387L252 389L256 391L261 393Z"/><path pathLength="1" d="M262 379L267 378L272 376L275 374L278 370L280 366L282 362L285 359L287 355L290 351L294 350L299 350L304 352L309 354L313 355L318 357L323 358L329 358L333 356L336 352L338 349L339 344L340 339L343 334L345 331L349 328L352 326L357 324L361 322L365 320L368 316L370 313L370 307L371 300L370 294L371 289L373 284L375 280L377 276L380 273L382 269L385 265L387 261L389 257L390 252L390 246L390 241L388 235L387 230L386 225L385 221L383 216L382 211L380 207L378 202L375 199L373 195L370 191L368 187L365 184L362 181L360 177L357 174L354 170L351 167L348 164L345 161L341 158L338 156L334 154L329 152L324 150L320 149L315 147L310 146L307 144L302 141L298 139L294 137L290 135L285 134L280 132L275 132L269 132L264 132L258 132L252 132L246 132L241 131L236 129L231 128L226 127L221 125L217 125L212 127L208 129L205 133L202 137L200 140L198 144L195 148L192 151L190 154L187 158L184 160L180 163L176 165L173 168L169 170L165 174L163 176L160 180L158 185L156 189L155 194L153 199L152 204L150 207L148 211L145 215L142 218L140 222L137 226L136 231L135 236L136 241L138 245L140 249L143 253L145 256L148 259L151 263L154 266L156 270L158 276L158 280L158 287L159 292L161 297L162 302L164 307L165 312L166 316L167 321L169 326L171 330L174 334L176 337L180 340L184 342L187 345L190 348L192 351L195 355L198 359L201 362L204 366L206 369L210 371L215 373L220 374L226 374L231 373L236 372L242 372L247 373L252 375L256 376L261 378Z"/><path pathLength="1" d="M260 366L266 366L269 365L273 362L276 358L278 354L280 350L283 346L285 343L289 340L294 340L299 341L303 343L308 345L313 346L318 347L323 346L326 343L329 339L330 334L331 329L333 325L336 321L340 319L344 317L348 315L352 313L355 310L357 305L357 300L358 294L359 288L360 284L362 280L365 277L369 273L371 271L374 267L377 263L379 259L381 254L382 249L382 243L381 238L380 232L379 227L378 222L376 217L375 212L373 208L371 204L369 200L366 196L364 192L361 189L359 185L356 182L354 179L351 175L347 171L345 169L341 165L338 163L334 160L330 158L325 157L321 155L316 154L312 152L307 150L303 148L299 146L294 144L290 142L286 140L282 139L277 138L271 137L264 138L259 138L253 138L248 138L242 137L237 135L232 134L227 133L221 133L216 134L211 137L208 139L206 143L203 146L200 150L197 154L195 157L192 160L189 163L185 166L182 169L178 171L175 174L171 177L168 180L166 184L164 188L162 192L161 197L160 202L158 207L156 211L154 215L151 219L149 223L146 227L145 231L144 237L145 242L148 246L150 250L153 253L156 256L160 259L163 262L166 266L168 269L169 275L169 280L170 287L171 292L173 296L174 300L175 305L177 310L178 315L180 320L182 324L185 327L188 330L191 333L195 335L198 339L201 343L203 346L205 350L207 355L210 359L212 361L217 364L222 364L227 363L232 362L237 361L243 360L248 361L253 363L257 365Z"/><path pathLength="1" d="M258 355L264 356L269 354L272 351L274 347L277 343L279 339L282 335L284 333L289 331L294 332L299 334L303 335L308 337L314 337L318 335L320 331L322 326L323 321L325 317L328 314L332 312L336 309L340 307L344 304L345 300L346 294L346 289L347 283L349 279L352 276L356 273L360 271L363 268L366 265L369 262L371 258L373 253L374 248L374 242L374 236L373 231L372 226L371 221L369 216L368 211L366 207L364 203L361 199L359 195L356 191L354 188L351 184L349 181L346 177L343 174L340 171L336 168L333 166L329 164L324 162L319 160L315 159L310 157L305 156L302 154L297 151L293 149L289 147L284 145L280 144L274 143L268 143L262 143L256 143L249 143L244 142L240 141L235 140L228 139L223 139L218 140L215 142L211 145L208 148L205 151L203 155L200 159L197 162L195 165L191 169L188 171L185 174L181 176L177 179L174 182L171 186L170 190L168 195L167 200L166 206L165 211L164 215L161 219L159 223L156 226L154 231L153 236L154 241L156 245L159 248L163 252L166 254L169 257L173 260L175 263L177 268L178 273L178 279L179 284L181 289L182 294L184 299L185 304L186 308L188 313L190 317L193 320L196 323L200 326L203 329L206 333L208 336L210 340L212 344L215 348L218 351L222 353L228 353L233 352L238 351L244 350L249 351L254 353L258 355Z"/><path pathLength="1" d="M258 345L263 346L268 344L271 341L273 338L276 333L278 329L280 326L285 324L291 325L295 327L300 328L305 329L310 328L313 325L315 320L316 315L318 312L321 308L325 305L329 304L333 301L335 298L336 292L336 285L336 280L338 276L341 273L345 270L349 268L353 266L357 263L360 260L363 257L365 253L366 248L367 242L366 236L365 231L365 226L364 220L362 215L361 211L359 206L357 202L354 199L352 195L349 191L347 187L344 184L341 181L339 177L335 174L331 171L328 169L324 167L319 166L314 165L309 164L304 162L299 160L295 158L292 155L288 153L284 151L279 149L274 149L268 149L263 149L257 149L251 149L246 148L241 147L236 145L231 144L225 144L220 145L215 148L212 150L209 154L207 158L204 161L202 165L199 169L196 173L194 175L190 178L186 181L182 183L180 186L177 190L175 195L175 200L175 205L176 210L178 215L179 220L177 223L173 226L169 228L166 231L164 236L165 241L168 245L170 248L174 251L177 254L180 257L183 261L185 264L187 269L187 276L187 282L189 287L190 291L191 295L193 300L194 305L196 310L199 313L202 316L205 319L208 322L211 325L213 329L216 334L218 338L221 341L225 343L230 344L235 343L240 342L246 341L252 343L256 344Z"/><path pathLength="1" d="M259 336L264 337L268 334L271 331L273 327L276 323L278 319L282 317L287 318L292 320L297 321L302 322L306 320L308 316L310 312L312 307L314 304L318 301L322 299L325 297L328 292L328 287L327 282L328 276L330 272L333 269L336 267L340 264L344 262L348 259L351 256L354 253L356 248L356 243L356 237L356 232L356 226L355 220L354 215L352 210L350 206L348 202L346 199L344 195L341 191L339 187L336 184L333 180L329 177L325 175L321 173L316 172L310 173L305 174L302 175L298 179L297 184L295 188L292 191L288 189L288 184L290 180L293 175L293 171L291 166L288 163L285 160L281 158L277 156L271 155L264 156L259 157L253 157L248 155L244 154L240 152L235 150L230 149L223 150L219 151L216 154L213 158L210 161L208 165L206 170L204 174L203 179L202 184L199 187L194 188L190 190L186 193L185 197L186 202L188 206L191 210L194 212L197 216L199 220L200 225L199 230L196 232L191 235L187 236L183 238L181 242L182 247L185 251L187 254L190 257L192 261L194 266L194 272L195 278L195 283L197 288L198 293L200 298L201 303L203 307L206 310L210 313L213 315L216 319L218 323L220 326L222 330L225 334L230 336L236 336L241 334L246 333L252 334L256 335Z"/><path pathLength="1" d="M230 328L236 328L241 327L246 326L252 326L257 327L262 329L267 326L269 324L272 320L274 315L277 313L282 311L286 313L290 314L295 315L300 315L303 312L305 307L307 302L309 299L313 296L317 294L320 290L321 285L320 280L320 274L321 270L325 267L328 264L331 262L335 258L338 255L339 251L338 246L336 241L335 236L334 231L333 226L331 222L327 220L323 218L319 215L317 211L316 206L318 201L321 199L325 197L326 191L323 187L319 186L315 188L313 192L311 196L307 199L303 200L298 202L293 203L288 204L283 204L279 200L277 197L274 194L269 192L266 194L262 196L257 198L252 196L249 193L247 189L246 184L245 179L246 173L245 166L243 163L240 159L236 157L231 155L226 155L222 156L218 159L216 163L214 168L213 173L215 177L217 181L220 185L222 188L225 192L226 196L227 201L227 207L226 212L222 214L217 215L212 216L209 220L209 226L208 232L206 236L202 238L199 240L195 243L193 247L195 252L197 256L200 259L201 263L202 269L201 276L202 281L204 285L205 290L206 296L208 300L211 304L213 307L217 310L220 313L222 316L225 321L227 325L230 328Z"/><path pathLength="1" d="M236 321L240 321L244 319L249 318L255 319L259 321L264 320L268 317L271 313L273 309L276 307L282 307L285 308L290 309L296 309L299 305L300 300L302 297L305 294L309 292L313 289L314 284L314 279L313 274L314 269L316 266L320 263L323 261L325 257L326 251L324 246L323 241L321 237L319 232L316 229L313 226L310 223L307 220L304 216L302 213L298 211L292 211L287 212L280 211L277 209L274 206L270 204L266 204L261 206L256 207L252 205L248 202L245 199L242 195L240 192L237 189L236 182L236 176L236 170L234 166L231 163L225 164L222 168L222 173L224 176L226 180L229 184L232 187L233 191L233 197L233 202L233 208L232 213L230 218L226 220L221 221L217 224L216 228L215 235L213 238L210 241L206 243L203 247L202 251L205 256L207 259L208 264L208 271L208 277L210 282L211 287L212 292L213 297L216 300L220 303L223 305L225 309L227 313L230 317L232 320Z"/><path pathLength="1" d="M236 314L242 314L246 313L251 311L256 312L261 314L266 312L268 309L271 305L274 302L279 301L283 303L288 304L293 303L295 299L297 294L299 291L303 289L307 286L308 282L307 277L307 272L308 268L311 264L314 261L316 258L317 252L316 247L314 243L312 238L310 235L307 231L303 228L300 225L298 221L295 218L290 217L285 217L279 218L275 216L272 213L268 211L263 212L259 213L254 213L251 210L247 207L243 205L240 205L237 210L236 215L235 220L233 224L228 226L224 227L221 231L221 236L219 241L215 243L212 246L209 249L210 254L212 258L214 263L214 269L215 276L216 280L217 285L218 290L220 294L223 297L227 300L229 304L231 308L233 312Z"/><path pathLength="1" d="M258 271L254 269L251 266L249 262L250 257L252 253L256 250L261 249L265 251L268 253L271 258L271 262L268 267L265 269L261 271Z"/><path pathLength="1" d="M239 308L244 308L248 306L253 305L258 307L263 307L267 304L269 300L272 297L277 297L280 298L285 299L289 298L291 293L293 289L297 286L300 284L303 279L302 274L301 268L304 264L307 262L309 258L310 252L308 247L306 243L304 238L302 236L298 232L295 230L293 226L289 223L283 223L277 223L273 221L269 218L263 218L258 220L253 218L249 215L246 213L241 215L240 219L238 225L236 228L232 230L227 232L226 236L225 242L222 244L218 247L216 251L217 256L219 259L220 264L220 271L221 277L222 282L223 287L225 290L228 293L232 297L234 300L236 304L239 308Z"/><path pathLength="1" d="M257 277L253 276L249 273L246 270L244 266L243 261L243 256L246 251L248 248L252 245L256 243L262 243L267 244L271 246L274 249L276 253L277 258L277 264L275 268L272 272L269 274L264 277L259 277Z"/><path pathLength="1" d="M242 302L246 302L251 300L257 300L262 302L266 299L268 295L272 292L277 293L282 294L286 293L288 288L290 284L294 282L297 279L297 273L296 268L298 264L301 261L303 257L303 252L301 247L299 243L297 239L293 236L290 233L287 230L283 228L277 228L272 227L268 224L263 223L259 225L255 223L251 221L247 219L243 221L242 226L240 231L237 233L232 235L230 240L229 244L226 247L222 250L222 256L224 259L225 264L225 271L226 276L227 281L229 285L232 289L235 292L237 295L240 300Z"/><path pathLength="1" d="M259 282L254 281L250 279L246 277L243 274L241 270L239 266L238 261L239 256L240 251L243 247L246 244L249 241L253 239L259 238L263 238L268 240L272 242L276 245L278 248L280 253L282 258L282 262L280 267L278 272L276 275L272 278L268 280L263 282Z"/><path pathLength="1" d="M244 295L249 295L254 294L259 296L264 295L267 291L270 288L274 289L279 290L283 288L285 283L288 280L292 277L292 272L291 267L294 263L297 259L297 254L295 250L294 246L291 242L288 239L285 236L282 233L276 232L271 231L267 229L262 228L257 229L253 227L249 225L246 226L244 231L242 236L238 237L235 240L233 246L231 249L227 252L227 256L229 261L230 266L230 272L231 277L233 282L236 285L239 288L241 292L244 295Z"/><path pathLength="1" d="M258 285L253 285L249 283L245 280L242 278L239 274L237 271L235 266L234 261L235 256L236 251L238 247L241 243L244 240L248 237L252 236L258 235L262 235L268 236L272 237L276 240L279 243L282 247L284 251L285 256L286 261L285 266L283 271L281 274L278 278L275 280L271 283L267 285L262 285Z"/><path pathLength="1" d="M246 290L251 290L257 290L262 291L264 289L258 289L253 288L248 286L244 284L244 287L246 290Z"/><path pathLength="1" d="M289 262L291 259L292 255L290 251L288 247L284 244L287 249L288 253L289 259Z"/></svg>
+    <h2 data-en="Let&#x27;s build something together">Costruiamo qualcosa insieme</h2>
+    <p data-en="We reply within 24 hours.">Ti rispondiamo entro 24 ore.</p>
   </div>
   <form id="form" novalidate>
     <div class="avanza" hidden><p id="conta" aria-live="polite"></p><i><b></b></i></div>
-    <fieldset class="passo" aria-describedby="e-servizio"><legend>Che cosa vuoi realizzare?</legend>
-      <p class="nota">Puoi sceglierne più di una.</p>
+    <fieldset class="passo" aria-describedby="e-servizio"><legend data-en="What do you want to build?">Che cosa vuoi realizzare?</legend>
+      <p class="nota" data-en="You can choose more than one.">Puoi sceglierne più di una.</p>
       <div class="chips" id="servizi-scelti">
-        <label class="chip" for="s-software"><input type="checkbox" id="s-software" name="servizio" value="Software su misura"><span>Software su misura</span></label>
-        <label class="chip" for="s-web"><input type="checkbox" id="s-web" name="servizio" value="Applicazione web"><span>Applicazione web</span></label>
-        <label class="chip" for="s-mobile"><input type="checkbox" id="s-mobile" name="servizio" value="App mobile"><span>App mobile</span></label>
-        <label class="chip" for="s-game"><input type="checkbox" id="s-game" name="servizio" value="Videogioco"><span>Videogioco</span></label>
-        <label class="chip" for="s-ux"><input type="checkbox" id="s-ux" name="servizio" value="UI e UX design"><span>UI e UX design</span></label>
-        <label class="chip" for="s-ai"><input type="checkbox" id="s-ai" name="servizio" value="AI, AR o VR"><span>AI, AR o VR</span></label>
-        <label class="chip" for="s-boh"><input type="checkbox" id="s-boh" name="servizio" value="Non lo so ancora"><span>Non lo so ancora</span></label>
+        <label class="chip" for="s-impresa"><input type="checkbox" id="s-impresa" name="servizio"><span data-en="I want to build my business from scratch">Voglio sviluppare la mia impresa da 0</span></label>
+        <label class="chip" for="s-software"><input type="checkbox" id="s-software" name="servizio"><span data-en="Custom software">Software personalizzato</span></label>
+        <label class="chip" for="s-game"><input type="checkbox" id="s-game" name="servizio"><span data-en="Video game">Videogioco</span></label>
+        <label class="chip" for="s-ux"><input type="checkbox" id="s-ux" name="servizio"><span data-en="UI and UX design">Design UI e UX</span></label>
+        <label class="chip" for="s-ai"><input type="checkbox" id="s-ai" name="servizio"><span data-en="AI, AR or VR">AI, AR o VR</span></label>
+        <label class="chip" for="s-boh"><input type="checkbox" id="s-boh" name="servizio"><span data-en="Not sure yet">Non lo so ancora</span></label>
       </div><p class="err" id="e-servizio"></p>
     </fieldset>
-    <fieldset class="passo" aria-describedby="e-fase"><legend>A che punto sei?</legend>
+    <fieldset class="passo" aria-describedby="e-fase"><legend data-en="Where are you at?">A che punto sei?</legend>
       <div class="chips">
-        <label class="chip" for="f-idea"><input type="radio" id="f-idea" name="fase" value="Ho un'idea"><span>Ho un'idea</span></label>
-        <label class="chip" for="f-avviato"><input type="radio" id="f-avviato" name="fase" value="Ho già un progetto avviato"><span>Ho già un progetto avviato</span></label>
-        <label class="chip" for="f-vecchio"><input type="radio" id="f-vecchio" name="fase" value="Ho un software da migliorare"><span>Ho un software da migliorare</span></label>
+        <label class="chip" for="f-idea"><input type="radio" id="f-idea" name="fase"><span data-en="I have an idea">Ho un'idea</span></label>
+        <label class="chip" for="f-avviato"><input type="radio" id="f-avviato" name="fase"><span data-en="I already have a project under way">Ho già un progetto avviato</span></label>
+        <label class="chip" for="f-vecchio"><input type="radio" id="f-vecchio" name="fase"><span data-en="I have software to improve">Ho un software da migliorare</span></label>
       </div><p class="err" id="e-fase"></p>
     </fieldset>
-    <div class="passo"><div class="campo"><label for="brief">Descrivi il progetto</label>
-      <p class="nota" id="n-brief">Cosa deve fare, chi lo userà e se hai una scadenza.</p>
+    <div class="passo"><div class="campo"><label for="brief" data-en="Describe the project">Descrivi il progetto</label>
+      <p class="nota" id="n-brief" data-en="A few lines are enough. Please leave out sensitive data.">Bastano poche righe. Non inserire dati sensibili.</p>
       <textarea id="brief" name="brief" rows="4" aria-describedby="n-brief e-brief"></textarea><p class="err" id="e-brief"></p></div></div>
-    <div class="passo recapiti"><p class="titolo">A chi rispondiamo?</p>
+    <div class="passo recapiti"><p class="titolo" data-en="Who do we reply to?">A chi rispondiamo?</p>
     <div class="due">
-      <div class="campo"><label for="nome-c">Nome o azienda</label><input id="nome-c" name="nome" autocomplete="name" aria-describedby="e-nome-c"><p class="err" id="e-nome-c"></p></div>
+      <div class="campo"><label for="nome-c" data-en="Name or company name">Nome o ragione sociale</label><input id="nome-c" name="nome" autocomplete="name" aria-describedby="e-nome-c"><p class="err" id="e-nome-c"></p></div>
       <div class="campo"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" aria-describedby="e-email"><p class="err" id="e-email"></p></div>
     </div>
-    <div class="campo"><label for="tel">Telefono <small>(facoltativo)</small></label><input id="tel" name="tel" type="tel" autocomplete="tel" aria-describedby="n-tel"><p class="nota" id="n-tel">Lascialo solo se vuoi essere richiamato.</p></div>
-    <div class="campo"><label class="check" for="privacy"><input id="privacy" type="checkbox" aria-describedby="e-privacy"><span>Ho letto la <a href="https://www.parthenovadevelopment.com/privacy">privacy policy</a> e acconsento al trattamento dei dati.</span></label><p class="err" id="e-privacy"></p></div></div>
-    <div class="comandi"><button class="btn vuoto" type="button" id="indietro" hidden>Indietro</button><button class="btn" type="submit" id="avanti">Prepara il messaggio</button></div>
+    <div class="campo"><label for="tel" data-en="Phone &lt;small&gt;(optional)&lt;/small&gt;">Telefono <small>(facoltativo)</small></label><input id="tel" name="tel" type="tel" autocomplete="tel" aria-describedby="n-tel"><p class="nota" id="n-tel" data-en="Leave it only if you want a call back.">Lascialo solo se vuoi essere richiamato.</p></div>
+    <div class="campo"><label class="check" for="privacy"><input id="privacy" type="checkbox" aria-describedby="n-privacy e-privacy"><span data-en="I have read the &lt;a href=&quot;https://www.parthenovadevelopment.com/privacy?lang=en&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;privacy policy&lt;/a&gt;.">Ho letto la <a href="https://www.parthenovadevelopment.com/privacy?lang=it" target="_blank" rel="noopener">privacy policy</a>.</span></label>
+      <p class="nota" id="n-privacy" data-en="We use your data only to reply to this request.">Usiamo i tuoi dati solo per rispondere a questa richiesta.</p><p class="err" id="e-privacy"></p></div></div>
+    <div class="comandi"><button class="btn vuoto" type="button" id="indietro" hidden data-en="Back">Indietro</button><button class="btn" type="submit" id="avanti">Prepara il messaggio</button></div>
   </form>
   <div class="esito" id="esito" tabindex="-1" hidden>
-    <h3>Il messaggio è pronto</h3>
-    <p>In questa bozza il modulo non è collegato al server. Puoi aprirlo nella tua posta oppure copiarlo.</p>
+    <h3 data-en="Your message is ready">Il messaggio è pronto</h3>
+    <p data-en="In this draft the form is not connected to a server and stores nothing. You can open the message in your mail app or copy it.">In questa bozza il modulo non è collegato al server e non salva nulla. Puoi aprire il messaggio nella tua posta oppure copiarlo.</p>
     <pre id="testo"></pre>
-    <div class="row"><a class="btn" id="apri" href="mailto:hello.parthenova@gmail.com">Apri nella posta</a><button class="btn vuoto" type="button" id="copia">Copia il testo</button><button class="link" type="button" id="modifica">Modifica</button></div>
+    <div class="row"><a class="btn" id="apri" href="mailto:hello.parthenova@gmail.com" data-en="Open in mail">Apri nella posta</a><button class="btn vuoto" type="button" id="copia" data-en="Copy the text">Copia il testo</button><button class="link" type="button" id="modifica" data-en="Edit">Modifica</button></div>
     <p id="stato" role="status"></p>
   </div>
 </section>
 </main>
+
 <footer id="fine">
-  <div class="faro" aria-hidden="true"><i class="linea"></i><i class="linea accesa"></i></div>
-  <p class="motto">La sirena canta. <span>Noi scriviamo codice.</span></p>
-  <div class="indice">
-    <nav aria-label="Fondo pagina"><a href="#servizi">Servizi</a><a href="#team">Il team</a><a href="#metodo">Come lavoriamo</a><a href="#nome">Il nome</a><a href="#contatti">Contatti</a></nav>
-    <address>
-      <a href="mailto:hello.parthenova@gmail.com">hello.parthenova@gmail.com</a>
-      <a href="tel:+393468695915">+39 346 869 5915</a>
-      <span>Via Giacinto Gigante 5–7<br>Casavatore, Napoli</span>
-    </address>
+  <div class="colonne">
+    <div><i class="logo" role="img" aria-label="Parthenova"></i><p data-en="A software development studio born in Naples, built for the world.">Uno studio di sviluppo software nato a Napoli, costruito per il mondo.</p></div>
+    <nav aria-labelledby="f-s"><h2 id="f-s" data-en="Services">Servizi</h2><a href="#servizi" data-en="Custom software">Software personalizzato</a><a href="#servizi" data-en="Video games">Videogiochi</a><a href="#servizi" data-en="UI and UX design">Design UI e UX</a><a href="#servizi" data-en="AI, AR and VR">AI, AR e VR</a></nav>
+    <nav aria-labelledby="f-a"><h2 id="f-a" data-en="Company">Azienda</h2><a href="#chi-siamo" data-en="About">Chi siamo</a><a href="#team" data-en="The team">Il team</a><a href="#metodo" data-en="How we work">Come lavoriamo</a></nav>
+    <nav aria-labelledby="f-c"><h2 id="f-c" data-en="Contact">Contatti</h2><a href="mailto:hello.parthenova@gmail.com">hello.parthenova@gmail.com</a><a href="tel:+393468695915">+39 346 869 5915</a><a href="#contatti" data-en="Write to us">Scrivici</a></nav>
   </div>
-  <div class="grande" aria-hidden="true"><i></i><i class="accesa"></i></div>
-  <div class="legale"><span>© 2026 Parthenova Development SRL, startup innovativa unipersonale</span><span>P. IVA 11051611215</span><a href="https://www.parthenovadevelopment.com/privacy">Privacy policy</a><a href="#top">Torna su</a></div>
-  <b class="nova" aria-hidden="true"></b>
+  <div class="legale"><span data-en="Parthenova Development S.r.l., innovative single-member startup. Via Giacinto Gigante 5/7, Casavatore (NA), Italy. VAT 11051611215">Parthenova Development S.r.l., startup innovativa unipersonale. Via Giacinto Gigante 5/7, Casavatore (NA). P. IVA 11051611215</span><a class="priv" href="https://www.parthenovadevelopment.com/privacy?lang=it">Privacy policy</a><span>© 2026 Parthenova</span></div>
 </footer>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
