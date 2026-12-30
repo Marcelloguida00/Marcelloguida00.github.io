@@ -168,6 +168,15 @@ footer a{text-decoration:none;padding:7px 0;transition:color .2s;overflow-wrap:a
  .servizi:not(.sciolta) #lista h3{font-size:clamp(1.75rem,4.6vw,2.5rem)}.servizi:not(.sciolta) #lista p{margin-top:8px;font-size:1rem}
  .servizi:not(.sciolta) .ferma{padding-top:92px}.servizi:not(.sciolta) .corsa{width:auto;right:var(--g);bottom:clamp(24px,4svh,48px)}
 }
+/* Team in verticale: la sirena resta ferma, si apre scorrendo e ogni strato accende il suo nome accanto */
+@media(max-aspect-ratio:1/1),(max-width:35em){
+ .strati:not(.sciolta) .corsia{height:240vh;margin-bottom:calc(-.4*max(0px,100svh - 112vw - 200px))}
+ .strati:not(.sciolta) .pin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0;padding:clamp(88px,12svh,140px) 0 24px;overflow:hidden;margin-inline:calc(-1*var(--g));padding-inline:var(--g)}
+ .strati:not(.sciolta) .modello{--s:min(112vw,100svh - 210px,840px);width:var(--s);height:var(--s);margin-left:calc(var(--s)*-.2);align-self:center}
+ .strati:not(.sciolta) .modello ol li{left:74%;width:calc(100vw - 2*var(--g) - var(--s)*.54);padding-left:clamp(26px,5vw,52px)}
+ .strati:not(.sciolta) .modello ol li::before{width:clamp(18px,4vw,40px)}
+ .strati:not(.sciolta) .modello b{font-size:clamp(.9375rem,2.4vw,1.25rem);line-height:1.2;white-space:normal}
+}
 /* Verticale: titolo, sirena che riempie lo spazio che resta, invito */
 @media(max-aspect-ratio:1/1),(max-width:35em){
  .hero{justify-content:flex-start;gap:clamp(4px,1svh,14px);padding-block:clamp(84px,9svh,112px) 24px}

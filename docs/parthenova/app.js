@@ -1,9 +1,10 @@
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const fermo=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// Telefoni e tablet hanno poca memoria per le immagini: meta fotogrammi e piu piccoli, la dissolvenza copre i salti
+// Telefoni e tablet hanno poca memoria per le immagini: fotogrammi piu piccoli e meta nell'apertura.
+// Team e Vesuvio li usano tutti, se no nella dissolvenza si vedono due sagome
 const leggero=matchMedia('(pointer:coarse)').matches||innerWidth<=1024;
-const P=leggero?2:1,N=leggero?24:47;
+const N=47;
 const sciolta=s=>s.classList.contains('sciolta');
 // Lingua: l'italiano e nella pagina, l'inglese negli attributi data-en. Resta solo nell'indirizzo (?lang=en), niente cookie
 let lingua='it';
@@ -13,8 +14,8 @@ const dim=(it,en)=>lingua==='en'?en:it;
 // I fotogrammi pari sono nella serie intera (hero_00), i dispari in quella intermedia (h_01)
 const due=n=>String(n).padStart(2,'0');
 // Prima uno ogni otto, poi quelli in mezzo: l'animazione si muove subito e si affina mentre arriva il resto
-const carica=(nome,quanti,cv,dove=[],arrivato=()=>{},inOrdine=false)=>{
-  const largo=Math.round(Math.min(cv.width,leggero?720:1e4,Math.max(480,cv.clientWidth*Math.min(devicePixelRatio,1.5))));
+const carica=(nome,quanti,cv,dove=[],arrivato=()=>{},inOrdine=false,P=1)=>{
+  const largo=Math.round(Math.min(cv.width,leggero?(P>1?720:600):1e4,Math.max(480,cv.clientWidth*Math.min(devicePixelRatio,1.5))));
   const ordine=[];
   if(inOrdine)for(let i=0;i<quanti;i++)ordine.push(i);
   else for(const passo of[8,4,2,1])for(let i=0;i<quanti;i+=passo)if(!ordine.includes(i))ordine.push(i);
@@ -22,7 +23,7 @@ const carica=(nome,quanti,cv,dove=[],arrivato=()=>{},inOrdine=false)=>{
   const uno=async i=>{
     const im=new Image();const k=i*P;im.src=k%2?`f/${nome[0]}_${due(k)}.webp`:`f/${nome}_${due(k/2)}.webp`;
     try{await im.decode()}catch{return}
-    let q=im;try{q=await createImageBitmap(im,{resizeWidth:largo,resizeQuality:'high'})}catch{}
+    let q=im;try{q=await createImageBitmap(im,{resizeWidth:i===quanti-1?Math.min(im.naturalWidth,cv.width):largo,resizeQuality:'high'})}catch{}
     if(!dove[i])dove[i]=q;
     arrivato();
   };
@@ -56,7 +57,7 @@ const molla=(fai,rapida)=>{
 
 // 1. Apertura: la sirena si gira e accende la supernova, poi segue il mouse (sul telefono, lo scorrimento)
 {
-  const cv=$('#sirena'),M=leggero?17:33,centro=(M-1)/2;
+  const cv=$('#sirena'),P=leggero?2:1,N=leggero?24:47,M=leggero?17:33,centro=(M-1)/2;
   const finale=new Image();finale.src='sirena.webp';
   const pronta=finale.decode().catch(()=>{});
   const fine=()=>pronta.then(()=>{cv.width=cv.height=1400;disegna(cv,finale)});
@@ -74,13 +75,13 @@ const molla=(fai,rapida)=>{
   if(fermo)fine().then(()=>avvia());
   else{
     // parte appena arrivano i primi fotogrammi e non supera mai quelli gia pronti
-    const fr=[];let x=0,t0=0,tutti=false;carica('hero',N,cv,fr,undefined,true).then(()=>{tutti=true});
+    const fr=[];let x=0,t0=0,tutti=false;carica('hero',N,cv,fr,undefined,true,P).then(()=>{tutti=true});
     const passo=t=>{
       const dt=t0?Math.min(.05,(t-t0)/1000):0;t0=t;
       let pronti=0;while(fr[pronti])pronti++;
       if(pronti>7||tutti){x=Math.min(x+dt*(N-1)/1.9,Math.max(0,pronti-1));sfuma(cv,fr,x)}
       if(x<N-1&&!(tutti&&x>=pronti-1))requestAnimationFrame(passo);
-      else fine().then(()=>{fr.forEach(f=>f?.close?.());avvia();return carica('gira',M,cv)}).then(segui);
+      else fine().then(()=>{fr.forEach(f=>f?.close?.());avvia();return carica('gira',M,cv,[],undefined,false,P)}).then(segui);
     };
     requestAnimationFrame(passo);
   }
@@ -116,7 +117,8 @@ const sequenza=(sez,corsia,cv,nome,avanza,extra)=>{
     const r=corsia.getBoundingClientRect(),c=cv.getBoundingClientRect(),H=innerHeight;
     // sciolta: parte quando il modello entra e finisce quando e tutto in vista
     const p=fermo?1:Math.min(1,Math.max(0,sciolta(sez)?(H-c.top)/(Math.min(H,c.height)+H*.25):avanza(r,H)));
-    vai(p*(N-1));extra?.(p);
+    // da fermi si vede sempre un fotogramma intero, mai due sagome sovrapposte
+    vai(Math.round(p*(N-1)));extra?.(p);
   };
   const parti=()=>carica(nome,N,cv,fr,()=>sfuma(cv,fr,ultimo));
   return{aggiorna,parti,fr,cv,ridisegna:()=>sfuma(cv,fr,ultimo)};
@@ -156,8 +158,6 @@ const adatta=()=>{
   const fuori=(s,no)=>s.classList.toggle('sciolta',fermo||no);
   const no1=$$('#lista li').some(x=>{const d=x.firstElementChild,i=x.lastElementChild;return x.offsetTop+d.offsetTop+d.offsetHeight>H-40||x.offsetTop+d.offsetTop<60||i.offsetHeight<130});
   fuori(S,no1);
-  // su telefono e tablet solo i servizi restano fermi; team e Vesuvio scorrono in ordine
-  if(compatto.matches)return[T,V].forEach(s=>s.classList.add('sciolta'));
   const t=box($('.pin')).top,it=box($('.intro')),v=voci.map(box),W=document.documentElement.clientWidth;
   const no2=[it,...v].some(x=>x.bottom-t>H-8||x.top-t<56||x.right>W)||box($('#strati')).height<150
     ||v.some((a,i)=>v.some((b,k)=>k>i&&a.left<b.right&&b.left<a.right&&a.top<b.bottom-1&&b.top<a.bottom-1))
@@ -165,7 +165,8 @@ const adatta=()=>{
   // il testo deve starci e al vulcano deve restare spazio per vedersi grande e intero
   const f=box($('.fisso')),d=$('.fisso p'),w=box($('#vesuvio')),largo=Math.min(w.width,w.height*4/3);
   const no3=box(d).bottom-f.top>H-12||largo<Math.min(300,innerWidth*.72);
-  fuori(T,no2);fuori(V,no3);
+  // su telefono e tablet il Vesuvio scorre in ordine
+  fuori(T,no2);fuori(V,no3||compatto.matches);
 };
 {
   let l=innerWidth,a=innerHeight;
